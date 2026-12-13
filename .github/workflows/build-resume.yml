@@ -6,6 +6,10 @@ on:
     paths:
       - "resume/resume.tex"
       - "resume/res.cls"
+      - "resume/italy/**.tex"
+      - "resume/italy/res.cls"
+      - "resume/norway/**.tex"
+      - "resume/norway/res.cls"
       - ".github/workflows/build-resume.yml"
   workflow_dispatch:
 
@@ -18,11 +22,15 @@ jobs:
       - name: Compile LaTeX
         uses: xu-cheng/latex-action@v3
         with:
-          root_file: resume.tex
-          working_directory: resume
+          # one core resume; italy/ and norway/ only override contact details
+          root_file: |
+            resume/resume.tex
+            resume/italy/resume.tex
+            resume/norway/resume.tex
+          work_in_root_file_dir: true
 
       - name: Commit compiled PDF
         uses: stefanzweifel/git-auto-commit-action@v5
         with:
-          commit_message: "Rebuild resume.pdf from resume.tex"
-          file_pattern: resume/resume.pdf
+          commit_message: "Rebuild resume PDFs from resume.tex"
+          file_pattern: resume/resume.pdf resume/italy/resume.pdf resume/norway/resume.pdf
