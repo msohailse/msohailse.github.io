@@ -85,7 +85,7 @@ Tech Lead / Software Engineering Manager
     - Wrote behavior-driven tests using Behave.
     - Performed data cleaning with Pandas and built Jupyter notebooks for analysis.
 - Infrastructure & CI/CD:
-    - Optimized MongoDB cluster configurations, saving approximately $12,000 annually while maintaining system performance and reliability.
+    - Optimized MongoDB cluster configurations, cutting costs by about 70% while maintaining system performance and reliability.
     - Led Kubernetes-based deployments and CI/CD pipeline improvements (Jenkins, GitHub Actions), incorporating Infrastructure as Code (IaC) practices to enhance scalability, resilience, and operational efficiency.
     - Maintained real-time sync with Elastic indices.
     - Created unit/behavior tests (Selenium, Chai, Mocha, Cypress) and integrated GitHub pipelines (JavaScript, Node.js).
