@@ -1,0 +1,360 @@
+\documentclass{res} % Overlapped headings (default), negative skips removed in res.cls
+
+% Default contact (Italy). norway/resume.tex overrides location and phone before \input-ing this file.
+\providecommand{\resLocation}{Firenze, Italy}
+\providecommand{\resPhone}{+39 392 803 6934}
+
+% ------------------------------------------------------------------------------
+% Packages
+% ------------------------------------------------------------------------------
+\usepackage[utf8]{inputenc}
+\usepackage[T1]{fontenc}
+\usepackage{tgpagella} % Palatino-style (TeX Gyre Pagella); previous: lmodern
+\usepackage{amsmath}
+\usepackage{fontawesome}
+\usepackage{marvosym}
+\usepackage{ifsym}
+\usepackage{varwidth}
+\usepackage{xcolor}
+\usepackage{pdfrender}
+
+% Use hyperref with colorlinks enabled for visible links:
+\usepackage[
+  colorlinks=true,
+  linkcolor=black,
+  urlcolor=black
+]{hyperref}
+
+\urlstyle{same}             % Use the same text style as the surrounding text
+\renewcommand\UrlFont{\bfseries}
+
+% ------------------------------------------------------------------------------
+% Optional: fancyhdr for header settings
+% ------------------------------------------------------------------------------
+\usepackage{fancyhdr}
+\renewcommand{\headrulewidth}{0pt}
+\setlength{\headheight}{24pt}
+\setlength{\headsep}{24pt}
+% Page layout: equal side margins (the template default is 1.5in left / 1.0in right).
+\newdimen\headshift
+\setlength{\textwidth}{6.3in}
+\setlength{\hsize}{6.3in}
+\setlength{\hoffset}{0.1in}
+\setlength{\headshift}{1.0in}
+\emergencystretch=3em
+\pagestyle{fancy}
+\cfoot{}
+\topmargin=-0.667in
+
+% ------------------------------------------------------------------------------
+% Begin Document
+% ------------------------------------------------------------------------------
+% icon is shown, but copies as a word
+\newcommand{\iconword}[2]{\pdfliteral page{/Span <</ActualText (#1)>> BDC}#2\pdfliteral page{EMC}}
+
+\providecommand{\resTel}{+393928036934} % dialable form of \resPhone
+\makeatletter
+
+\sectionskip=2.6ex plus .2ex minus .2ex
+\makeatother
+\usepackage{microtype}
+\usepackage{enumitem}
+\setlist[itemize]{itemsep=2.5pt,parsep=0pt,topsep=4pt,partopsep=0pt,leftmargin=1.4em}
+\begin{document}
+\thispagestyle{empty}
+
+% -------------------------
+% NAME & TOP CONTACT
+% -------------------------
+% Header is typeset here (not via res.cls \name, which centers it off-axis)
+\makeatletter\def\@opening{}\makeatother
+\begin{resume}
+  \begin{center}
+    {\Large\bfseries Muhammad Sohail}\\[4pt]
+    \resLocation\ \textbar{}
+    \href{tel:\resTel}{\resPhone} \textbar{}
+    \href{mailto:msohail.dev@gmail.com}{msohail.dev@gmail.com}\\[2pt]
+    \href{https://msohail.work}{\iconword{Website:}{\faLink}~msohail.work} \textbar{}
+    \href{https://github.com/msohailse}{\iconword{GitHub:}{\faGithub}~msohailse} \textbar{}
+    \href{https://linkedin.com/in/sohail0992}{\iconword{LinkedIn:}{\faLinkedin}~sohail0992} \textbar{}
+    \href{https://stackoverflow.com/users/5629494/sohail}{\iconword{Stack Overflow:}{\faStackOverflow}~sohail}
+  \end{center}
+
+% -------------------------
+% SUMMARY
+% -------------------------
+  \section{\hskip\sectionwidth\relax SUMMARY}
+\vspace{6pt}
+  {\setlength{\parskip}{3pt}\vspace{6pt}
+  Full-Stack Engineer with 7+ years building scalable, distributed systems, backed by DevOps and data experience. At Trident Marketing, I led a two-year replacement of a third-party system, so the company now owns its core data. I have a strong background in designing microservices, REST APIs and performance-optimized systems deployed on Kubernetes, supported by CI/CD, thorough testing, cross-functional collaboration and AI-accelerated development workflows. I've also shipped Flutter apps, including \href{https://apps.apple.com/us/app/iride-drive-and-ride-app/id6480044898}{iRide} (60,000+ users) and \href{https://apps.apple.com/pk/app/hcai-surveillance-app/id1618890798}{HCAI}, a WHO-backed surgical infection tracker I built as a volunteer.
+
+  I build and run production AI systems: multi-agent workflows, RBAC-protected MCP servers and RAG pipelines on vector databases, with cost caps, container isolation and audit logging from day one. My finance AI agent at Trident, live in production with 91 automated tests and a 12-scenario evaluation, lets staff research transactions and chargebacks across 26 accounts (24,000+ members) in plain English, with read-only, role-based access. I also built a multi-tenant AI scheduling assistant that books, reschedules and cancels appointments for businesses over WhatsApp, email and website chat. An observer harness, a supervisor service, watches every conversation and agent error, steps in when the agent goes wrong, and posts issues to a shared channel where a developer agent writes the fix, a review agent verifies it, and safe fixes ship to production autonomously.
+
+  My core stack is TypeScript, Node.js, Python, Next.js, React and Angular, with PostgreSQL and MongoDB. For AI work I use LangChain.js, LLM APIs (Amazon Bedrock, OpenAI, Anthropic), pgvector and MCP. I'm drawn to impact-driven, sustainability-focused teams.\par}
+
+% -------------------------
+% WORK EXPERIENCE
+% -------------------------
+  \section{\hskip\sectionwidth\relax WORK EXPERIENCE}
+\vspace{6pt}
+  % ---- Trident Marketing ----
+  \textbf{Trident Marketing} \hfill Sep 2018 -- Present\\
+  {\sl Tech Lead / Software Engineering Manager}
+  \begin{itemize}
+    \item Led the two-year, in-house replacement of a third-party core system with one platform that takes a customer from first lead to paying member:
+      \begin{itemize}
+        \item \emph{Capture:} Leads come in two ways: forms filled in at markets and events, scanned at the office and uploaded as one PDF to AWS S3, and digital campaigns on Facebook, Instagram and other channels.
+        \item \emph{Read:} For scanned forms, a Kafka pipeline splits the PDF into pages, and Google Vision and OpenAI turn the handwriting into a prefilled form.
+        \item \emph{Verify:} Staff see the scan and the form side by side, check the signature and submit.
+        \item \emph{Match:} Each lead is matched in Elasticsearch against records at different stages of the pipeline, from raw leads to existing households, by phone, email, name and address, so a returning customer keeps one history.
+        \item \emph{Call:} The lead goes to the Five9 dialer. On the call, the agent sees past calls, campaigns, RV ownership and the closest resort.
+        \item \emph{Book:} The agent books a tour from the same screen, and the customer gets a confirmation email and, when needed, a Teams link.
+        \item \emph{Close:} After the tour, the sale is closed into a membership with a DocuSign contract.
+        \item \emph{Track:} Managers follow bookings in the Manifest dashboard, by tour date, arrival date and week, and the money in the Sales dashboard: total revenue, net sales, sales out of pending and close rates, per resort.
+        \item \emph{Serve:} Members book campsites in a Next.js portal and keep a card on file for amenities. Managers track occupancy per resort and site in site-nights and cap inventory to prevent overbooking, and cancellation policy violations are charged through Stripe and BridgePay.
+      \end{itemize}
+    \item Designed and built TRADB, the company's core database and API, where every lead, call, tour, sale and member lives: MongoDB database architecture, Node.js APIs, real-time Elasticsearch sync, caching, query tuning, and 30+ Python jobs for ETL, backfills and payment reconciliation.
+    \item Built the apps it runs on: Engage (Angular, TypeScript) for call center agents, and the Manifest System for bookings, sales, agent performance and commissions.
+    \item Led the cross-functional team of backend, frontend and QA engineers delivering it.
+    \item Cut the MongoDB bill by almost 90\% after moving all company load onto our system, by adding Kubernetes autoscaling (HPA), moving synchronous work to message queues, and optimizing indexes and queries.
+    \item Cut Elasticsearch costs by 75\%, even after moving heavy reporting onto it.
+    \item Architected scalable microservices and hybrid mobile solutions, leveraging Node.js, TypeScript, and MongoDB to support enterprise-level requirements. Designed system architecture patterns, API gateways, and authentication flows (JWT/OAuth) for secure, OWASP compliant, cloud-native applications.
+    \item Integrated mobile apps with external booking systems and third-party services to streamline business operations (REST, WebSockets, ElasticSearch).
+    \item Designed and co-architected the TRA API to manage real-time data flow between multiple apps and external booking systems, leveraging REST API principles for scalability and efficiency (Node.js, TypeScript).
+    \item Built and shipped the TRA AI Agent for finance, live in production and replacing manual chargeback research across 26 Newbook and BridgePay accounts (details under AI Agents \& Agentic Automation).
+    \item Data Visualization: Highcharts, Chart.js, Recharts, dashboard analytics, interactive reporting, real-time data visualization.
+    \item Built a multi-part survey platform with tree-based branching logic (Ionic, Angular, Node.js).
+    \item Implemented a message broker for high-volume calls, integrating with TRADB for faster processing.
+    \item Built WebSocket-based solutions for real-time notifications, integrated with REST APIs to enhance scalability (e.g., member reservations). \smallskip
+    \item \emph{Quality Assurance}:
+      \begin{itemize}
+        \item Engineered complex Data Merging Logic for Household/Lead entities, utilizing Mocha \& Chai to validate 20+ edge cases (e.g., duplicate resolution, membership inheritance).
+        \item Implemented a robust Test-Driven Development (TDD) workflow using JSON fixtures to simulate API responses, ensuring zero-regression deployments, plus behavior-driven (BDD) tests in Python with Behave.
+        \item Developed the logic for Dynamic Meeting Payloads, validating attendee filtering rules (primary vs. secondary contacts) through automated assertion suites.
+        \item \emph{CI/CD \& Reporting}: Integrated the test suite into Jenkins pipelines, configuring it to capture JSON test results and generate automated build reports for immediate feedback on code stability.
+      \end{itemize}
+    \item \emph{Infrastructure \& CI/CD}:
+      \begin{itemize}
+        \item Led Kubernetes-based deployments and CI/CD pipeline improvements (Jenkins, GitHub Actions), incorporating Infrastructure as Code (IaC) practices to enhance scalability, resilience, and operational efficiency.
+        \item Run 30+ Node.js and Python microservices in production on Azure Kubernetes Service (AKS), with secrets managed in Azure Key Vault, Elastic APM monitoring across services, and Jaeger distributed tracing on high-volume consumers.
+        \item Created unit/behavior tests (Selenium, Chai, Mocha, Cypress) and integrated GitHub pipelines (JavaScript, Node.js).
+      \end{itemize}
+  \end{itemize}
+
+  % ---- iRide PK ----
+  \textbf{iRide PK} \hfill Jan 2025 -- Sep 2025\\
+  {\sl Flutter Developer (Contract/Part-Time)}
+  \begin{itemize}
+    \item Built the \href{https://apps.apple.com/us/app/iride-drive-and-ride-app/id6480044898}{iRide} ride-hailing app in Flutter, reaching 60,000+ users in Lahore, Pakistan within 2 months of launch.
+    \item Used BLoC and Dart null safety to deliver robust, testable state management.
+    \item Reduced MongoDB hosting costs from \$1,500/mo to \$300/mo (80\% reduction) by implementing Redis caching, optimizing indices, and tuning queries.
+  \end{itemize}
+
+  % ---- Code for Pakistan ----
+  \textbf{Code For Pakistan (Volunteer)} \hfill Mar 2021 -- Nov 2026\\
+  {\sl Web Engineer/Flutter Developer}
+  \begin{itemize}
+    \item Integrated a WhatsApp chatbot for the COVID-19 Telehealth Initiative, enabling identification and random assignment of high-risk patients to volunteer doctors (React, Node.js, PostgreSQL).
+    \item Built a Flutter-based mobile app for lab evaluations (LAARC-standard surveys) paired with a Vue.js dashboard for performance reporting (Flutter, Vue.js, Node.js).
+    \item Collaborated with WHO and NIH as a Solutions Engineer to architect and implement secure healthcare applications (\href{https://apps.apple.com/pk/app/hcai-surveillance-app/id1618890798}{HCAI app}) using Flutter, Vue.js, Node.js, and MongoDB. Applied system design principles, microservices architecture, and performance tuning while documenting architecture and workflows to improve healthcare protocols and post-surgery infection tracking.
+    \item Education Mentor, KP Women Program / WomenInTechPK \textit{(2023 -- Present)}: conducted training sessions (e.g., Git and version control) for \href{https://github.com/codeforpakistan/first-commit}{participants} to enhance their collaborative development workflows.
+    \item Facilitated the interview process in 2025 to hire mentors and candidates for the \href{https://codeforpakistan.org/programs/internships/kp-women}{KP Women Program}.
+    \item Served as speaker and mentor for the KP Government Innovation Fellowship.
+  \end{itemize}
+
+  % ---- Internee ----
+  \textbf{xFlow Research Inc.} \hfill Oct 2016 -- Feb 2017\\
+  {\sl Internee} \smallskip
+  \begin{itemize}
+    \item Developed a VR \href{https://github.com/msohailse/basketBallGame}{basketball game} for HTC Vive.
+  \end{itemize}
+
+% -------------------------
+% EDUCATION
+% -------------------------
+  \newpage
+  \section{\hskip\sectionwidth\relax EDUCATION}
+\vspace{6pt}
+  \textbf{UiT The Arctic University of Norway} \hfill Sep 2026 -- Jan 2027\\
+  {\sl Master in Computer Science}
+  \begin{itemize}\smallskip
+    \item \textbf{Coursework:} Machine Learning (supervised and unsupervised learning, decision trees, neural networks) and Advanced Computer Security (information-flow control, side-channel attacks, fuzz testing and verification)
+  \end{itemize}
+
+  \textbf{Universit\`a degli Studi di Firenze} \hfill Sep 2024 -- Sep 2026\\
+  {\sl Master's Degree, Software: Science and Technology}
+  \begin{itemize}\smallskip
+    \item \textbf{Coursework:} Architecture, Model and Analysis of Cyber-Physical Systems, Data Collection and Machine Learning for Critical Cyber-Physical Systems, Distributed Programming for Web, IoT and Mobile Systems, Natural Language Processing, Statistical Methods for Computer Science
+  \end{itemize}
+
+  \textbf{Riphah International University} \hfill 2014 -- 2018\\
+  {\sl Bachelor of Science, Computer Software Engineering (CGPA 3.05)}
+
+% -------------------------
+% CERTIFICATIONS
+% -------------------------
+  \section{\hskip\sectionwidth\relax Certifications}
+\vspace{6pt}
+  \href{https://cp.certmetrics.com/amazon/en/public/verify/credential/6P5QC70DEB141536}{AWS Certified Cloud Practitioner} \hfill AWS\\
+  MongoDB Certified \hfill MongoDB University\\
+  React Certification \hfill TestDome\\
+  Dart and Flutter: The Complete Developer's Guide \hfill Udemy\\
+  English Proficiency Test \hfill \href{https://certs.duolingo.com/2d4b604aaf9455849b1450f4038d5e07}{Duolingo}
+
+% -------------------------
+% AI & AUTOMATION
+% -------------------------
+  \section{\hskip\sectionwidth\relax AI AGENTS \& AGENTIC AUTOMATION}
+\vspace{6pt}
+  \textbf{TRA AI Agent for Finance: Chargeback \& Transaction Research (Production)} \\
+  {\sl TypeScript, Node.js, Express, MongoDB, Azure AD (OIDC), BridgePay, Newbook, Python, Angular} \smallskip
+  \begin{itemize}
+    \item Replaced manual chargeback and transaction research across 26 accounts (13 resorts $\times$ Newbook and BridgePay) with one plain-English question. The agent finds the member, resort and every related transaction from any single detail, including a card's last 4 shared by several members (matched by charge date and amount), and returns a bank-ready dispute report. Live in production.
+    \item Ported the production cancellation-fee rules from a Python rules engine into TypeScript; the server computes the verdict and dispute evidence and hands it to the model as fixed facts, so verdicts stay consistent. When the records cannot answer a question, the agent says so and escalates to Microsoft Teams instead of guessing.
+    \item Integrated Azure AD/OIDC identity and implemented group-based access control: server-side group checks, a dashboard department gate, origin allow-listing, per-user conversation ownership, and audit logs that record routes, not content.
+    \item Read-only and confirmation-gated: no write tools, payment lookups only after a person confirms the member the server offered, bookings checked against that member, and Zod-validated inputs.
+    \item Designed per-user memory in MongoDB (30-message cap enforced in code and schema, idle reset, optimistic concurrency, 10 resumable chats kept 30 days) and card-number masking for every pasted format across server, chat widget and Teams escalation.
+    \item Covered by 91 automated tests and a 12-scenario evaluation against live data.
+  \end{itemize}
+  \vspace{6pt}
+
+  \textbf{Multi-Agent Engineering Team: Hermes Agents with Obsidian Memory} \\
+  {\sl Hermes agents, Obsidian, GitHub, SonarCloud, Buzz (Nostr-style relay)} \smallskip
+  \begin{itemize}
+    \item Run a personal multi-agent pipeline in a shared channel, each agent keeping memory in an Obsidian vault: a CTO agent triages work and delegates to a developer agent (test-first, opens PRs), a PR-review agent (green build, tests and Sonar plus deep review, merges only after QA sign-off) and a QA agent (runs the app, read-only database access, production check after each merge). ApplyBot's failure watcher posts alerts to the channel and tags the CTO agent, which triages each one and hands it to a developer agent.
+    \item Added a reverse-engineering agent that analyzes shipped artifacts statically and at runtime and returns cited evidence, an architecture map and a developer TODO list.
+  \end{itemize}
+  \vspace{6pt}
+
+  \textbf{ApplyBot: Pay-per-Search AI Job-Matching Product} \\
+  {\sl Next.js 15, TypeScript, PostgreSQL (RDS), Drizzle, AWS (Fargate, Lambda, Amplify), Amazon Bedrock, Better Auth, Vitest, GitHub Actions} \smallskip
+  \begin{itemize}
+    \item Designed, built and operate a production pay-per-search job-matching product at applybot.eu: a customer uploads a CV and sets target roles and places, a search finds jobs, an LLM on Bedrock scores each against the CV (per-search budget and token cap), and only strong matches are returned; the customer applies themselves.
+    \item Isolated every paid search in its own AWS Fargate container started through a launcher Lambda, with only a run-scoped token and no database access, per-customer and global concurrency limits, and an admin control to stop one or all running searches.
+    \item Implemented a central AI cost gate on every AI call, a scoped in-app support chat assistant (no tools, no database access, cost-capped per customer and IP) and a single-source money-back rule shared by UI, terms and refund API; tested with Vitest and Testcontainers, GitHub Actions CI, auto-deploy and a 25-check post-release script against the live site.
+  \end{itemize}
+  \vspace{6pt}
+
+  \textbf{Multi-App Billing \& Payments Platform with MCP Admin Server} \\
+  {\sl TypeScript, AWS Lambda, PostgreSQL, Drizzle, Stripe, Wise, MCP, Cloudflare Workers, SonarCloud} \smallskip
+  \begin{itemize}
+    \item Built and run in production a reusable billing module (private npm package) and hosted service that is the single payment system behind live apps such as ApplyBot, called over HTTP (hosted checkout, invoices, subscriptions, refunds, token wallet). Multi-merchant by design, with a separate API key, Stripe account and webhook secret per app; an app without Stripe keys fails closed.
+    \item Built an invoice and subscription ledger with an append-only events table, where settling an invoice, extending access and writing the ledger entry happen in one database transaction. Settlement is automatic for card payments (signed Stripe webhooks) and bank transfers (Wise statement matching that never guesses: a payment must name the invoice and cover at least 95\%). Added discount codes (100\% off, batches, product scoping), a TOTP-protected admin dashboard with audit log and a support module with secure attachments; about 420 tests run against a throwaway Docker Postgres.
+    \item Built an MCP server as the owner's chat-side admin connector: payment and transaction lookup, discount-code management and a support inbox, with revocable, expiring, hashed personal keys, per-key rate limits and audit logging. It has no refund or tax tools, and customer text is treated as untrusted.
+  \end{itemize}
+  \vspace{6pt}
+
+  \textbf{Agentic AI Scheduling ChatBot (Multi-Tenant SaaS)} \\
+  {\sl TypeScript, Nuxt 4, LangChain.js, n8n, Amazon Bedrock, PostgreSQL + pgvector, RAG, Python, AWS (SQS, Lambda, EventBridge, EC2), Docker} \smallskip
+  \begin{itemize}
+    \item Built a multi-tenant SaaS where each business connects its own channels (WhatsApp number, email and website chat) and an LLM agent (LangChain.js, DeepSeek on Bedrock, RAG on pgvector) books, reschedules and cancels appointments, runs a waitlist and sends birthday offers, on an event-driven pipeline of a per-business WhatsApp bridge, a Nuxt API, SQS with dead-letter queues and a Lambda worker.
+    \item Added n8n workflows with PostgreSQL session state and a RAG pipeline over product manuals and pricing data, so the agent keeps context across a customer's journey and gives grounded, accurate answers on every channel; also automated residential battery sizing from HomeWizard energy telemetry.
+    \item Created an ``Observer Harness'', a separate Python service woken by Postgres triggers on every customer message and agent error, that escalates in tiers (check, steer with a hidden note, take over with a fallback reply, then draft a fix PR for human review). It fails open and runs with a minimal-privilege database role.
+    \item Added agent guardrails (tool-call limits, per-customer and per-business reply caps, per-plan usage limits) and a Nuxt 4 owner dashboard; 200+ tests with scripted fake LLMs keep CI free of cloud credentials and LLM spend.
+  \end{itemize}
+  \vspace{6pt}
+
+  \textbf{Document Intelligence \& Automated Form Processing} \\
+  {\sl Google Cloud Vision, OpenAI, AWS Pub/Sub, OCR} \smallskip
+  \begin{itemize}
+    \item Engineered an OCR pipeline (Google Cloud Vision, AWS Pub/Sub events) digitizing over 50k handwritten pamphlets at up to 50,000 images per day, with OpenAI entity extraction and KPI derivation pre-filling digital records.
+    \item Created a dual-view interface showing the pre-filled form beside the pamphlet image so one operator confirms and submits.
+    \item Developed a FastAPI rule engine that validates the OCR-extracted data against historical records to determine user eligibility and system compatibility.
+  \end{itemize}
+  \vspace{6pt}
+
+  \textbf{Voice Intelligence \& Real-Time Transcription} \\
+  {\sl IBM Watson Speech-to-Text, WebSockets, Microservices} \smallskip
+  \begin{itemize}
+    \item Developed a WebSocket microservice streaming call recordings to Watson Speech-to-Text for real-time transcription and compliance monitoring, with a security layer detecting sensitive information in live audio.
+  \end{itemize}
+
+% -------------------------
+% SKILLS
+% -------------------------
+  \section{\hskip\sectionwidth\relax Skills}
+\vspace{6pt}
+  \begin{itemize}\setlength{\itemsep}{6pt}
+    \item \textbf{AI, ML \& Automation}: Machine Learning (PyTorch, scikit-learn, Classification, Supervised \& Unsupervised Learning, Neural Networks, Model Training \& Evaluation), LLMs, AI Agents, Agentic AI Development, Multi-Agent Systems, Tool Use, RAG, Vector Databases (pgvector), MCP, NLP, LangChain.js, Amazon Bedrock, OpenAI, DeepSeek, n8n, Prompt-Injection Hardening, LLM Cost \& Safety Guardrails, Google Cloud Vision, IBM Watson (STT)
+    \item \textbf{Languages}: TypeScript, JavaScript, Python, Java, Go, Dart, C++, SQL
+    \item \textbf{Frameworks}: React, Next.js, Nuxt, Angular, Vue, Ionic, Node.js, Express, FastAPI, Flutter, Quarkus, Drizzle ORM, Pandas, NumPy, Vitest, Testcontainers, Behave, Mocha, Chai, Cypress, Selenium, Protractor, Highcharts, Recharts, Bootstrap
+    \item \textbf{Databases}: PostgreSQL, MongoDB, MySQL, MsSQL, Redis, ElasticSearch
+    \item \textbf{Cloud \& DevOps}: AWS (Lambda, Fargate, EC2, S3, RDS, Amplify, SQS/SNS, EventBridge), Azure (AKS, Key Vault), GCP (Compute Engine, Networking), Cloudflare Workers, Docker, Kubernetes, Helm, Istio, CI/CD, Jenkins, GitHub Actions, SonarCloud, RabbitMQ, Kafka, Message Brokers, Git (GitHub, GitLab)
+    \item \textbf{APIs \& Payments}: REST, GraphQL, WebSockets, Webhooks, OAuth/JWT, Stripe, Wise
+    \item \textbf{Observability \& Performance}: Prometheus, Grafana, Jaeger, Elastic APM, PromQL, Distributed Tracing, Load Testing (Locust), Capacity Planning, Queueing Models
+    \item \textbf{Architecture \& Practices}: System Design, Microservices, API Gateway, Event-Driven Systems, Performance Optimization, Scalability, Cloud Native Architecture, System Architecture Patterns, Hybrid Mobile Architecture, Distributed Systems Architecture
+    \item \textbf{Tools}: Jupyter, NetBeans, Eclipse, VS Code, HTC Vive
+  \end{itemize}
+
+% -------------------------
+% PROJECTS \& RESEARCH
+% -------------------------
+  \section{\hskip\sectionwidth\relax Projects \& Research}
+\vspace{6pt}
+  \textbf{Microservices Performance Engineering: Observability, Capacity Modelling \& Scaling} \\
+  {\sl Kubernetes, Helm, Istio (Envoy), Prometheus, Grafana, Jaeger, PromQL, Locust, JMT} \smallskip
+  \begin{itemize}
+    \item Deployed a polyglot gRPC microservices system (Go, Java, .NET, Node.js, Python) on Kubernetes with an Istio service mesh, and provisioned the observability stack (Prometheus, Grafana, Jaeger) via Helm (kube-prometheus-stack).
+    \item Set up zero-code distributed tracing through Envoy sidecars (Zipkin to Jaeger, 100\% sampling) and wrote PromQL queries for per-service throughput, mean latency and p95; automated collection of metrics and service dependency graphs into a single script.
+    \item Diagnosed a CrashLoopBackOff caused by CPU throttling that failed gRPC liveness probes on .NET and Node.js services, and retuned container CPU/memory limits to stabilise the cluster.
+    \item Load-tested with Locust from 10 to 200 concurrent users and built a queueing-network capacity model (validated in JMT) that predicted response times within 10\% up to 89\% bottleneck utilisation and located the frontend's saturation point ($\sim$58 req/s).
+    \item Scaled the bottleneck service horizontally based on the model, cutting mean response time by 79\% (199 to 41 ms) and p95 latency by 82\% (807 to 144 ms) at 100 concurrent users, with a cost analysis of the added CPU/memory.
+  \end{itemize}
+  \vspace{6pt}
+
+  \textbf{Honeypot Analysis and Visualization Tool (FYP)}\\
+  {\sl Data Analysis, MongoDB, Geo-Mapping} \smallskip
+  \begin{itemize}
+    \item Analyzed security data from various honeypots (Dionaea, Suricata, Kippo).
+    \item Visualized attack data intensity on interactive geographical maps.
+    \item Centralized data ingestion pipeline in MongoDB for increased query performance.
+  \end{itemize}
+  \vspace{6pt}
+
+  \textbf{\href{https://github.com/msohailse/SWAM}{SWAM: Scalable Event-Driven Incident Management System}} \\
+  {\sl Quarkus (Jakarta EE, JAX-RS), Angular, PostgreSQL, Kafka, Kubernetes} \smallskip
+  \begin{itemize}
+    \item Designed a hexagonal (ports-and-adapters) architecture isolating the core domain behind a REST API built with Jakarta EE on Quarkus, using a lightweight CQRS read path.
+    \item Implemented event-driven duplicate detection: the API publishes incident-creation events to a Kafka topic, consumed asynchronously by an independent analyzer service using fuzzy text-similarity matching, reporting back without blocking the write path.
+    \item Enforced role-based access control with incident visibility scoped to departments and transactional write operations.
+    \item Deployed via Docker Compose locally and Kubernetes in production, with the API service horizontally autoscaled.
+    \item Verified the event-driven flow with Testcontainers-based integration tests.
+  \end{itemize}
+  \vspace{6pt}
+
+  \textbf{\href{https://youtu.be/0133H3u1IlU}{Encrypted Document Vault with Sharing Control}} \\
+  {\sl Go (Golang), Angular, RabbitMQ, MongoDB, Docker, WebSockets} \smallskip
+  \begin{itemize}
+    \item Engineered a secure, distributed document vault platform for sharing sensitive files with full owner control.
+    \item Designed a multi-instance distributed architecture to support horizontal scaling, ensuring system-wide state consistency by using RabbitMQ (AMQP) for reliable event dispatching across instances.
+    \item Implemented a real-time ``Eye Tracking System'' via WebSockets to instantly notify document owners of current viewers, tracking access by IP address and browser fingerprint.
+    \item Enforced comprehensive security with AES-256 file encryption, configurable burn-once links, and instant system-wide access revocation.
+  \end{itemize}
+  \vspace{6pt}
+
+  \textbf{More ML coursework \& research:} Dry Bean classification with feature selection and PCA (scikit-learn); \href{https://github.com/msohailse/PySummarize}{Python code summarization with a Transformer architecture}; \href{https://github.com/msohailse/Static-vs-Dynamic-Token-Merging-for-Visual-Document-Retrieval}{static vs dynamic token merging for visual document retrieval}.
+
+% -------------------------
+% ACHIEVEMENTS & LEADERSHIP
+% -------------------------
+  \section{\hskip\sectionwidth\relax Achievements \& Leadership}
+\vspace{6pt}
+  \textbf{\href{https://www.sst.unifi.it/vp-108-organizzazione.html}{Università degli Studi di Firenze}} \hfill Jul 2025 -- Sep 2026\\
+  {\sl Student Representative}
+  \begin{itemize}
+    \item Member of the Commissione Paritetica Docenti-Studenti CdS, serving as a bridge between the student body and faculty.
+    \item Contribute to the evaluation and improvement of teaching quality and academic services within the Software, Science and Technology program.
+  \end{itemize}
+
+  \textbf{WomenInTechPK} \hfill Feb 2023 -- Present\\
+  {\sl Education Mentor}
+  \begin{itemize}
+    \item Lead hands-on sessions and mentoring programs to help participants gain real-world experience with modern tech tools, frameworks, and workflows used in industry and civic tech.
+  \end{itemize}
+  
+  \textbf{TEN} \hfill 2017 -- 2018\\
+  {\sl \href{https://www.linkedin.com/company/tenorgpk/}{Alumni Relations Manager}}
+
+
+\end{resume}
+\end{document}
