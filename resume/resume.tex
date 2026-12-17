@@ -149,6 +149,18 @@
     \item Protected member and payment data with read-only access, RBAC through Azure AD groups, human confirmation before payment lookups, card-number masking and audit logs.
   \end{itemize}
 
+  {\sl Document Intelligence \& Automated Form Processing}
+  \begin{itemize}
+    \item Digitized 50k+ handwritten pamphlets, peaking at 50,000 images a day, with a pub/sub pipeline, Google Cloud Vision for OCR and OpenAI to extract the details into prefilled records.
+    \item Cut data entry to a single review: one operator sees the scan and the prefilled form side by side, confirms and submits.
+    \item Automatically caught duplicate, Do Not Call (DNC) and ineligible leads with a FastAPI rule engine that checks each extracted form against historical records.
+  \end{itemize}
+
+  {\sl Voice Intelligence \& Real-Time Transcription}
+  \begin{itemize}
+    \item Enabled compliance monitoring on calls with a WebSocket microservice that transcribes them in real time using IBM Watson and detects sensitive information in live audio.
+  \end{itemize}
+
   % ---- iRide PK ----
   \textbf{iRide PK} \hfill Jan 2025 -- Sep 2025\\
   {\sl Flutter Developer (Contract/Part-Time)}
@@ -249,21 +261,6 @@
     \item Added agent guardrails (tool-call limits, per-customer and per-business reply caps, per-plan usage limits) and a Nuxt 4 owner dashboard; 200+ tests with scripted fake LLMs keep CI free of cloud credentials and LLM spend.
   \end{itemize}
   \vspace{6pt}
-
-  \textbf{Document Intelligence \& Automated Form Processing} \\
-  {\sl Google Cloud Vision, OpenAI, AWS Pub/Sub, OCR} \smallskip
-  \begin{itemize}
-    \item Engineered an OCR pipeline (Google Cloud Vision, AWS Pub/Sub events) digitizing over 50k handwritten pamphlets at up to 50,000 images per day, with OpenAI entity extraction and KPI derivation pre-filling digital records.
-    \item Created a dual-view interface showing the pre-filled form beside the pamphlet image so one operator confirms and submits.
-    \item Developed a FastAPI rule engine that validates the OCR-extracted data against historical records to determine user eligibility and system compatibility.
-  \end{itemize}
-  \vspace{6pt}
-
-  \textbf{Voice Intelligence \& Real-Time Transcription} \\
-  {\sl IBM Watson Speech-to-Text, WebSockets, Microservices} \smallskip
-  \begin{itemize}
-    \item Developed a WebSocket microservice streaming call recordings to Watson Speech-to-Text for real-time transcription and compliance monitoring, with a security layer detecting sensitive information in live audio.
-  \end{itemize}
 
 % -------------------------
 % SKILLS
