@@ -145,13 +145,13 @@
   {\sl AI Agent for Finance: Chargeback \& Transaction Research (Production)}
   \begin{itemize}
     \item Replaced manual chargeback and transaction research across 26 accounts with one plain-English question: the agent finds the member, resort and every related transaction from any single detail, and returns a bank-ready dispute report.
-    \item Kept verdicts consistent by computing cancellation-fee rules on the server, validated with 12 evals against live data; the agent escalates to Microsoft Teams instead of guessing.
+    \item Kept the research reliable: every answer comes from the transaction records, and fee verdicts are computed on the server and covered by unit tests, so the model never decides them. Evaluated the agent on 12 scenarios against live data; when the records cannot answer, it escalates to Microsoft Teams instead of guessing.
     \item Protected member and payment data with read-only access, RBAC through Azure AD groups, human confirmation before payment lookups, card-number masking and audit logs.
   \end{itemize}
 
   {\sl Document Intelligence \& Automated Form Processing}
   \begin{itemize}
-    \item Digitized 50k+ handwritten pamphlets, peaking at 50,000 images a day, with a pub/sub pipeline, Google Cloud Vision for OCR and OpenAI to extract the details into prefilled records.
+    \item Digitized handwritten pamphlets at up to 50,000 images a day, with a pub/sub pipeline, Google Cloud Vision for OCR and OpenAI to extract the details into prefilled records.
     \item Cut data entry to a single review: one operator sees the scan and the prefilled form side by side, confirms and submits.
     \item Automatically caught duplicate, Do Not Call (DNC) and ineligible leads with a FastAPI rule engine that checks each extracted form against historical records.
   \end{itemize}
