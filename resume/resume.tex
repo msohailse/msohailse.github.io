@@ -121,7 +121,6 @@
     \item Architected scalable microservices and hybrid mobile solutions, leveraging Node.js, TypeScript, and MongoDB to support enterprise-level requirements. Designed system architecture patterns, API gateways, and authentication flows (JWT/OAuth) for secure, OWASP compliant, cloud-native applications.
     \item Integrated mobile apps with external booking systems and third-party services to streamline business operations (REST, WebSockets, ElasticSearch).
     \item Designed and co-architected the TRA API to manage real-time data flow between multiple apps and external booking systems, leveraging REST API principles for scalability and efficiency (Node.js, TypeScript).
-    \item Built and shipped the TRA AI Agent for finance, live in production and replacing manual chargeback research across 26 Newbook and BridgePay accounts (details under AI Agents \& Agentic Automation).
     \item Data Visualization: Highcharts, Chart.js, Recharts, dashboard analytics, interactive reporting, real-time data visualization.
     \item Built a multi-part survey platform with tree-based branching logic (Ionic, Angular, Node.js).
     \item Implemented a message broker for high-volume calls, integrating with TRADB for faster processing.
@@ -139,6 +138,15 @@
         \item Run 30+ Node.js and Python microservices in production on Azure Kubernetes Service (AKS), with secrets managed in Azure Key Vault, Elastic APM monitoring across services, and Jaeger distributed tracing on high-volume consumers.
         \item Created unit/behavior tests (Selenium, Chai, Mocha, Cypress) and integrated GitHub pipelines (JavaScript, Node.js).
       \end{itemize}
+  \end{itemize}
+
+  % ---- AI at Trident ----
+  \textbf{AI at Trident Marketing}\\
+  {\sl AI Agent for Finance: Chargeback \& Transaction Research (Production)}
+  \begin{itemize}
+    \item Replaced manual chargeback and transaction research across 26 accounts with one plain-English question: the agent finds the member, resort and every related transaction from any single detail, and returns a bank-ready dispute report.
+    \item Kept verdicts consistent by computing cancellation-fee rules on the server, validated with 12 evals against live data; the agent escalates to Microsoft Teams instead of guessing.
+    \item Protected member and payment data with read-only access, RBAC through Azure AD groups, human confirmation before payment lookups, card-number masking and audit logs.
   \end{itemize}
 
   % ---- iRide PK ----
@@ -206,18 +214,6 @@
 % -------------------------
   \section{\hskip\sectionwidth\relax AI AGENTS \& AGENTIC AUTOMATION}
 \vspace{6pt}
-  \textbf{TRA AI Agent for Finance: Chargeback \& Transaction Research (Production)} \\
-  {\sl TypeScript, Node.js, Express, MongoDB, Azure AD (OIDC), BridgePay, Newbook, Python, Angular} \smallskip
-  \begin{itemize}
-    \item Replaced manual chargeback and transaction research across 26 accounts (13 resorts $\times$ Newbook and BridgePay) with one plain-English question. The agent finds the member, resort and every related transaction from any single detail, including a card's last 4 shared by several members (matched by charge date and amount), and returns a bank-ready dispute report. Live in production.
-    \item Ported the production cancellation-fee rules from a Python rules engine into TypeScript; the server computes the verdict and dispute evidence and hands it to the model as fixed facts, so verdicts stay consistent. When the records cannot answer a question, the agent says so and escalates to Microsoft Teams instead of guessing.
-    \item Integrated Azure AD/OIDC identity and implemented group-based access control: server-side group checks, a dashboard department gate, origin allow-listing, per-user conversation ownership, and audit logs that record routes, not content.
-    \item Read-only and confirmation-gated: no write tools, payment lookups only after a person confirms the member the server offered, bookings checked against that member, and Zod-validated inputs.
-    \item Designed per-user memory in MongoDB (30-message cap enforced in code and schema, idle reset, optimistic concurrency, 10 resumable chats kept 30 days) and card-number masking for every pasted format across server, chat widget and Teams escalation.
-    \item Covered by 91 automated tests and a 12-scenario evaluation against live data.
-  \end{itemize}
-  \vspace{6pt}
-
   \textbf{Multi-Agent Engineering Team: Hermes Agents with Obsidian Memory} \\
   {\sl Hermes agents, Obsidian, GitHub, SonarCloud, Buzz (Nostr-style relay)} \smallskip
   \begin{itemize}
