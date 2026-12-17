@@ -88,7 +88,7 @@
   {\setlength{\parskip}{3pt}\vspace{6pt}
   Full-Stack Engineer with 7+ years building scalable, distributed systems, backed by DevOps and data experience. At Trident Marketing, I led a two-year replacement of a third-party system, so the company now owns its core data. I have a strong background in designing microservices, REST APIs and performance-optimized systems deployed on Kubernetes, supported by CI/CD, thorough testing, cross-functional collaboration and AI-accelerated development workflows. I've also shipped Flutter apps, including \href{https://apps.apple.com/us/app/iride-drive-and-ride-app/id6480044898}{iRide} (60,000+ users) and \href{https://apps.apple.com/pk/app/hcai-surveillance-app/id1618890798}{HCAI}, a WHO-backed surgical infection tracker I built as a volunteer.
 
-  Today I also build production AI systems: multi-agent workflows, RBAC-protected MCP servers and RAG pipelines on vector databases, with cost caps, container isolation and audit logging from day one. My finance AI agent at Trident, in production since October 2026, lets staff research transactions and chargebacks across 26 accounts (24,000+ members) in plain English, with read-only, role-based access. I also built a multi-tenant AI scheduling assistant that books, reschedules and cancels appointments for businesses over WhatsApp, email and website chat. An observer harness, a supervisor service, watches every conversation and agent error, steps in when the agent goes wrong, and posts issues to a shared channel where a developer agent writes the fix, a review agent verifies it, and safe fixes ship to production autonomously.
+  I build and run production AI systems: multi-agent workflows, RBAC-protected MCP servers and RAG pipelines on vector databases, with cost caps, container isolation and audit logging from day one. My finance AI agent at Trident, live in production with 91 automated tests and a 12-scenario evaluation, lets staff research transactions and chargebacks across 26 accounts (24,000+ members) in plain English, with read-only, role-based access. I also built a multi-tenant AI scheduling assistant that books, reschedules and cancels appointments for businesses over WhatsApp, email and website chat. An observer harness, a supervisor service, watches every conversation and agent error, steps in when the agent goes wrong, and posts issues to a shared channel where a developer agent writes the fix, a review agent verifies it, and safe fixes ship to production autonomously.
 
   My core stack is TypeScript, Node.js, Python, Next.js, React and Angular, with PostgreSQL and MongoDB. For AI work I use LangChain.js, LLM APIs (Amazon Bedrock, OpenAI, Anthropic), pgvector and MCP. I'm drawn to impact-driven, sustainability-focused teams.\par}
 
@@ -121,7 +121,7 @@
     \item Architected scalable microservices and hybrid mobile solutions, leveraging Node.js, TypeScript, and MongoDB to support enterprise-level requirements. Designed system architecture patterns, API gateways, and authentication flows (JWT/OAuth) for secure, OWASP compliant, cloud-native applications.
     \item Integrated mobile apps with external booking systems and third-party services to streamline business operations (REST, WebSockets, ElasticSearch).
     \item Designed and co-architected the TRA API to manage real-time data flow between multiple apps and external booking systems, leveraging REST API principles for scalability and efficiency (Node.js, TypeScript).
-    \item Built and shipped the TRA AI Agent for finance, in production since Oct 2026 and replacing manual chargeback research across 26 Newbook and BridgePay accounts (details under AI Agents \& Agentic Automation).
+    \item Built and shipped the TRA AI Agent for finance, live in production and replacing manual chargeback research across 26 Newbook and BridgePay accounts (details under AI Agents \& Agentic Automation).
     \item Data Visualization: Highcharts, Chart.js, Recharts, dashboard analytics, interactive reporting, real-time data visualization.
     \item Built a multi-part survey platform with tree-based branching logic (Ionic, Angular, Node.js).
     \item Implemented a message broker for high-volume calls, integrating with TRADB for faster processing.
@@ -140,19 +140,6 @@
         \item Created unit/behavior tests (Selenium, Chai, Mocha, Cypress) and integrated GitHub pipelines (JavaScript, Node.js).
       \end{itemize}
   \end{itemize}
-
-  % ---- Iterca ----
-  \textbf{Iterca Platform} \hfill Mar 2026 -- Sep 2026\\
-  {\sl Senior Software Engineer / Platform Engineer}
-  \begin{itemize}
-    \item Engineered a scalable deployment pipeline on AWS Amplify for a distributed Next.js architecture. Resolved complex serverless injection issues, ensuring secure delivery of runtime configurations to Node.js Lambdas.
-    \item Designed a double-entry financial and meeting credit ledger. Implemented strict database-level concurrency controls (locks) to successfully prevent race conditions and credit exhaustion exploits during checkout.
-    \item Architected the platform using TypeScript, React, and Next.js App Router. Bridged React Server Components (SSR) with Client Components to optimize web performance, reduce payloads, and deliver responsive UI flows.
-    \item Provisioned AWS RDS PostgreSQL within a secure VPC. Balanced database load by implementing advanced Next.js Edge caching with custom invalidation rules.
-    \item Elevated usability by refactoring legacy forms into state-driven React components with comprehensive error boundaries to improve developer experience and user conversion flows.
-    \item Engineered a standalone MCP (Model Context Protocol) Server for secure AI-driven note management, and built an autonomous webhook state machine to automate meeting tracking and financial escrow payouts for 50+ coaches.
-  \end{itemize}
-
 
   % ---- iRide PK ----
   \textbf{iRide PK} \hfill Jan 2025 -- Sep 2025\\
@@ -219,10 +206,10 @@
 % -------------------------
   \section{\hskip\sectionwidth\relax AI AGENTS \& AGENTIC AUTOMATION}
 \vspace{6pt}
-  \textbf{TRA AI Agent for Finance: Chargeback \& Transaction Research (Production, Oct 2026)} \\
+  \textbf{TRA AI Agent for Finance: Chargeback \& Transaction Research (Production)} \\
   {\sl TypeScript, Node.js, Express, MongoDB, Azure AD (OIDC), BridgePay, Newbook, Python, Angular} \smallskip
   \begin{itemize}
-    \item Replaced manual chargeback and transaction research across 26 accounts (13 resorts $\times$ Newbook and BridgePay) with one plain-English question. The agent finds the member, resort and every related transaction from any single detail, including a card's last 4 shared by several members (matched by charge date and amount), and returns a bank-ready dispute report. Live in production since Oct 2026.
+    \item Replaced manual chargeback and transaction research across 26 accounts (13 resorts $\times$ Newbook and BridgePay) with one plain-English question. The agent finds the member, resort and every related transaction from any single detail, including a card's last 4 shared by several members (matched by charge date and amount), and returns a bank-ready dispute report. Live in production.
     \item Ported the production cancellation-fee rules from a Python rules engine into TypeScript; the server computes the verdict and dispute evidence and hands it to the model as fixed facts, so verdicts stay consistent. When the records cannot answer a question, the agent says so and escalates to Microsoft Teams instead of guessing.
     \item Integrated Azure AD/OIDC identity and implemented group-based access control: server-side group checks, a dashboard department gate, origin allow-listing, per-user conversation ownership, and audit logs that record routes, not content.
     \item Read-only and confirmation-gated: no write tools, payment lookups only after a person confirms the member the server offered, bookings checked against that member, and Zod-validated inputs.
